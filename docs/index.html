@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repo RAR — Modern WinRAR Alternative for Windows | Free Archive Manager</title>
+    <meta name="description" content="Repo RAR is a modern free alternative to WinRAR for Windows. Built with .NET 10 WPF and Material Design. Opens ZIP, RAR, 7z, Tar, GZip. Dark theme, shell integration, VirusTotal scanning.">
+    <meta name="keywords" content="repo rar, winrar alternative, free archiver, zip extractor, 7z opener, rar extractor, windows archive manager, material design, .net 10 wpf">
+    <meta name="author" content="Mr.Codex">
+    <meta property="og:title" content="Repo RAR — Modern WinRAR Alternative for Windows">
+    <meta property="og:description" content="Free, fast, modern archive manager. Opens ZIP/RAR/7z/Tar/GZip. Dark Material Design theme.">
+    <meta property="og:image" content="https://raw.githubusercontent.com/artemij5566-hub/repo-rar/main/showcase.jpg">
+    <meta property="og:url" content="https://artemij5566-hub.github.io/repo-rar">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/artemij5566-hub/repo-rar/main/RepoRar/Assets/RepoRar.ico">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0d1117;
+            color: #e6edf3;
+            line-height: 1.6;
+        }
+        .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(180deg, #161b22 0%, #0d1117 100%);
+        }
+        header h1 {
+            font-size: 3em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00d4aa, #00b894);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        header .tagline {
+            font-size: 1.3em;
+            color: #8b949e;
+            margin-top: 10px;
+        }
+        header .badges { margin-top: 20px; }
+        header .badges img { margin: 0 4px; }
+
+        .showcase {
+            text-align: center;
+            padding: 40px 0;
+        }
+        .showcase img {
+            max-width: 100%;
+            border-radius: 12px;
+            border: 1px solid #30363d;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+
+        .download {
+            text-align: center;
+            padding: 40px 0;
+        }
+        .download h2 { font-size: 1.8em; margin-bottom: 20px; }
+        .download-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-size: 1.05em;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary {
+            background: linear-gradient(135deg, #00d4aa, #00b894);
+            color: #0d1117;
+        }
+        .btn-secondary {
+            background: #21262d;
+            color: #e6edf3;
+            border: 1px solid #30363d;
+        }
+        .btn-secondary:hover { background: #30363d; }
+        .btn-info {
+            background: #1f6feb;
+            color: #fff;
+        }
+
+        .features {
+            padding: 60px 0;
+        }
+        .features h2 { text-align: center; font-size: 1.8em; margin-bottom: 40px; }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .feature-card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            padding: 24px;
+            transition: border-color 0.2s;
+        }
+        .feature-card:hover { border-color: #00d4aa; }
+        .feature-card h3 { color: #00d4aa; margin-bottom: 8px; font-size: 1.15em; }
+        .feature-card p { color: #8b949e; font-size: 0.95em; }
+
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #484f58;
+            border-top: 1px solid #21262d;
+        }
+        .footer a { color: #58a6ff; text-decoration: none; }
+        .footer a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Repo RAR</h1>
+            <div class="tagline">Modern WinRAR alternative for Windows. Faster. Better looking. Free.</div>
+            <div class="badges">
+                <img src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet" alt=".NET 10">
+                <img src="https://img.shields.io/badge/WPF-Material%20Design-6200EE?logo=materialdesign" alt="Material Design">
+                <img src="https://img.shields.io/badge/Windows-10%2B-0078D4?logo=windows" alt="Windows">
+                <img src="https://img.shields.io/github/stars/artemij5566-hub/repo-rar?style=flat&logo=github" alt="Stars">
+            </div>
+        </div>
+    </header>
+
+    <section class="showcase">
+        <div class="container">
+            <img src="https://raw.githubusercontent.com/artemij5566-hub/repo-rar/main/showcase.jpg" alt="Repo RAR Screenshot">
+        </div>
+    </section>
+
+    <section class="download">
+        <div class="container">
+            <h2>⬇ Download Repo RAR</h2>
+            <div class="download-buttons">
+                <a href="https://github.com/artemij5566-hub/repo-rar/releases/download/v1.0.0/RepoRar_Setup.exe" class="btn btn-primary">
+                    ⚡ Installer (recommended)
+                </a>
+                <a href="https://github.com/artemij5566-hub/repo-rar/releases/download/v1.0.0/RepoRar.exe" class="btn btn-secondary">
+                    📦 Portable (.exe)
+                </a>
+                <a href="https://github.com/artemij5566-hub/repo-rar" class="btn btn-info">
+                    💻 Source Code
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2>Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>📂 Full Archive Support</h3>
+                    <p>Open and create ZIP, RAR, 7z, Tar, GZip archives. AES256 encryption for ZIP and 7z. Test archives for corruption.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🎨 Material Design</h3>
+                    <p>Dark theme with green glitch accents. 23 color-coded file type icons. Dual panel with file tree and detail view.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔗 Shell Integration</h3>
+                    <p>Right-click context menu. Extract here, extract to folder, add to archive. Default handler registration. No admin required.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🛡️ Security Scanning</h3>
+                    <p>Built-in Windows Defender scan. Cloud reputation lookup via VirusTotal API. Path traversal protection.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>⚡ Performance</h3>
+                    <p>Built with .NET 10 WPF for hardware acceleration. Faster than WinRAR. Lightweight and responsive.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔓 Completely Free</h3>
+                    <p>No ads. No nag screens. No trial period. No data collection. Open source under a permissive custom license.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Repo RAR by <a href="https://github.com/artemij5566-hub">Mr.Codex</a></p>
+            <p><a href="https://github.com/artemij5566-hub/repo-rar">GitHub Repository</a></p>
+        </div>
+    </footer>
+</body>
+</html>
