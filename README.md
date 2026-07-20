@@ -2,39 +2,48 @@
   <img src="showcase.jpg" alt="Repo RAR" width="700">
 </p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet" alt=".NET 10">
+  <img src="https://img.shields.io/badge/WPF-Material%20Design-6200EE?logo=materialdesign" alt="Material Design">
+  <img src="https://img.shields.io/badge/license-Custom-00d4aa" alt="License">
+  <img src="https://img.shields.io/github/stars/artemij5566-hub/repo-rar?style=flat&logo=github" alt="Stars">
+  <img src="https://img.shields.io/badge/Windows-10%2B-0078D4?logo=windows" alt="Windows">
+  <img src="https://img.shields.io/badge/archives-ZIP%20RAR%207z%20Tar%20GZip-FF6600" alt="Archives">
+</p>
+
 # Repo RAR
 
-**Modern WinRAR alternative for Windows.** Faster. Better looking. More features.
+**The most modern WinRAR alternative for Windows.** Built with .NET 10 WPF and Material Design. Opens and creates ZIP, RAR, 7z, Tar, GZip archives. Faster than WinRAR, better looking, and completely free. No ads, no nag screens, no trial period.
 
-Built with .NET 10 WPF and Material Design. Opens and creates ZIP, 7z, RAR, Tar, GZip archives. Integrates into Windows shell context menu. Scans archives with Windows Defender and VirusTotal.
+A next-generation archive manager for Windows with dark Material Design UI, Windows shell context menu integration, dual-panel file browser, VirusTotal and Windows Defender scanning, and 23 file type icon recognition.
 
 ## Why Repo RAR?
 
-WinRAR is old. The UI is stuck in 2003. Repo RAR is what WinRAR would look like if it was built today:
+WinRAR is stuck in 2003. 7-Zip looks like a Windows 95 dialog. Repo RAR is what archive software should look like when built with modern technology:
 
-- Dark Material Design theme with green accents
-- Glitch animated tagline
-- Modern file list with icons for 23 file types
-- Dual panel: file list + folder tree
+- **Dark Material Design** theme with green neon glitch accents
+- Built on **.NET 10 WPF** with hardware acceleration
+- **Dual panel** layout: archive contents + folder tree
+- **23 file type icons** with color-coded recognition
+- **Shell integration** without admin rights (HKCU registration)
+- **VirusTotal + Defender** scanning built in
 
 ## Features
 
-**Archive support**
-Open ZIP, RAR, 7z, Tar, GZip. Create ZIP and 7z archives. Test archives for corruption.
+**Archive support** - Open ZIP, RAR, 7z, Tar, GZip. Create ZIP (deflate, AES256) and 7z (LZMA2, AES256) archives. Test archives for corruption. Extract single files or full directories.
 
-**Extract**
-Extract single files or full archives. Shell integration via right-click context menu.
+**Modern UI** - Material Design dark theme with green glitch animated tagline. Color-coded file type icons. Dual panel with file tree + file list. Column sorting and detail view.
 
-**Scan**
-Built-in Windows Defender scan. Cloud reputation lookup via VirusTotal (set `REPORAR_VT_API_KEY` env variable).
+**Shell integration** - Register as default archive handler. Right-click "Extract here", "Extract to folder", "Add to archive" context menu items. File association for all supported formats. No admin required.
 
-**Shell integration**
-Register Repo RAR as default archive handler. Context menu entries for extract and archive creation. No admin rights required (HKCU).
+**Security** - Built-in Windows Defender scan on open. Cloud reputation lookup via VirusTotal API (set `REPORAR_VT_API_KEY` env variable). Path traversal protection. Safe temp extraction with cleanup.
 
 ## Quick Start
 
 **Option 1: User install (no admin)**
-Run `installer/Install-RepoRar.ps1` in PowerShell.
+```powershell
+powershell -ExecutionPolicy Bypass -File "installer\Install-RepoRar.ps1"
+```
 
 **Option 2: Machine-wide install**
 Run `Release/RepoRar_Setup.exe` as Administrator.
@@ -44,24 +53,27 @@ Run `Release/RepoRar.exe` directly.
 
 ## Build from source
 
-Requirements: .NET 10 SDK, PowerShell
+Requirements: .NET 10 SDK, PowerShell 7+
 
 ```powershell
-# Build in Release mode
 .\tools\Build-Release.ps1
-
-# Or just open RepoRar.sln in Visual Studio 2022+
 ```
+
+Or open `RepoRar.sln` in Visual Studio 2022+.
 
 ## Requirements
 
 - Windows 10+ (64-bit)
 - .NET 10 runtime (included in Windows Update or at dotnet.microsoft.com)
 
-## Dev notes
+## Tech Stack
 
-Uses SharpCompress for archive handling, CommunityToolkit.Mvvm for MVVM, and MaterialDesignThemes for UI.
+- **.NET 10 WPF** - Desktop framework
+- **MaterialDesignThemes** - Modern UI toolkit
+- **CommunityToolkit.Mvvm** - MVVM architecture
+- **SharpCompress** - Archive engine
+- **WindowsAPICodePack** - Shell integration
 
 ## License
 
-Custom license. You can use, modify, and share Repo RAR freely. You cannot rebrand it as your own product and sell it. See [LICENSE](LICENSE) for details.
+Custom license. Free to use, modify, and share. You cannot rebrand it as your own product. See [LICENSE](LICENSE) for details.
