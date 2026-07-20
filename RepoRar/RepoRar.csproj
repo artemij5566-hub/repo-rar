@@ -1,0 +1,50 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationTitle>Repo rar</ApplicationTitle>
+    <RootNamespace>RepoRar</RootNamespace>
+    <AssemblyName>RepoRar</AssemblyName>
+    <ApplicationIcon>Assets\RepoRar.ico</ApplicationIcon>
+    <NoWarn>$(NoWarn);NU1902</NoWarn>
+  </PropertyGroup>
+
+  <!-- Готовый Release лежит в корне репозитория: ..\Release\ (без net10.0-windows в пути) -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <OutputPath>$(MSBuildThisFileDirectory)..\Release\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\RepoRar.ico" />
+  </ItemGroup>
+
+  <Target Name="GenerateRepoRarIco" BeforeTargets="PrepareForBuild">
+    <Exec
+      Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)..\tools\GenerateRepoRarIco.ps1&quot; -OutPath &quot;$(MSBuildThisFileDirectory)Assets\RepoRar.ico&quot;"
+      IgnoreExitCode="false" />
+  </Target>
+
+  <Target Name="CopyReleaseArtifacts" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)..\installer\Install-RepoRar.ps1" DestinationFolder="$(OutputPath)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)..\installer\README-Release.txt" DestinationFolder="$(OutputPath)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)Assets\RepoRar.ico" DestinationFolder="$(OutputPath)" SkipUnchangedFiles="true" />
+  </Target>
+
+  <Target Name="CreateSetupPayloadZip" AfterTargets="CopyReleaseArtifacts" Condition="'$(Configuration)' == 'Release'">
+    <MakeDir Directories="$(MSBuildThisFileDirectory)..\artifacts" />
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)..\tools\Zip-ReleaseForSetup.ps1&quot; -ReleaseDir &quot;$(OutputPath.TrimEnd('\'))&quot; -OutZip &quot;$(MSBuildThisFileDirectory)..\artifacts\RepoRarRelease.zip&quot;" />
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="SharpCompress" Version="0.39.0" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="MaterialDesignThemes" Version="5.2.1" />
+    <PackageReference Include="MaterialDesignColors" Version="5.2.1" />
+  </ItemGroup>
+
+</Project>
