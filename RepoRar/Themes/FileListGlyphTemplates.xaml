@@ -1,0 +1,87 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+                    xmlns:selectors="clr-namespace:RepoRar.Selectors"
+                    xmlns:services="clr-namespace:RepoRar.Services"
+                    xmlns:controls="clr-namespace:RepoRar.Controls">
+    <DataTemplate x:Key="GlyphTplParentUp">
+        <materialDesign:PackIcon Kind="SubdirectoryArrowLeft"
+                                 Width="18"
+                                 Height="18"
+                                 VerticalAlignment="Center"
+                                 Foreground="#FFB9F6CA"
+                                 Opacity="0.95" />
+    </DataTemplate>
+    <DataTemplate x:Key="GlyphTplYellowFolder">
+        <Image Width="18"
+               Height="18"
+               VerticalAlignment="Center"
+               Stretch="Uniform"
+               SnapsToDevicePixels="True"
+               Source="{x:Static services:WindowsShellIcons.FolderSmall}" />
+    </DataTemplate>
+    <DataTemplate x:Key="GlyphTplEmeraldArchive">
+        <controls:EmeraldArchiveBooksIcon VerticalAlignment="Center" />
+    </DataTemplate>
+    <DataTemplate x:Key="GlyphTplText">
+        <materialDesign:PackIcon Kind="FileDocumentOutline" Width="18" Height="18" Foreground="#FFE0F2F1" Opacity="0.95" />
+    </DataTemplate>
+    <DataTemplate x:Key="GlyphTplImage">
+        <materialDesign:PackIcon Kind="FileImageOutline" Width="18" Height="18" Foreground="#FFB3E5FC" Opacity="0.95" />
+    </DataTemplate>
+    <DataTemplate x:Key="GlyphTplVideo">
+        <materialDesign:PackIcon Kind="FileVideoOutline" Width="18" Height="18" Foreground="#FFFFCCBC" Opacity="0.95" />
+    </DataTemplate>
+    <DataTemplate x:Key="GlyphTplAudio">
+        <materialDesign:PackIcon Kind="FileMusicOutline" Width="18" Height="18" Foreground="#FFE1BEE7" Opacity="0.95" />
+    </DataTemplate>
+    <DataTemplate x:Key="GlyphTplCode">
+        <materialDesign:PackIcon Kind="CodeBraces" Width="18" Height="18" Foreground="#FFBBDEFB" Opacity="0.95" />
+    </DataTemplate>
+    <DataTemplate x:Key="GlyphTplExe">
+        <materialDesign:PackIcon Kind="ApplicationOutline" Width="18" Height="18" Foreground="#FFFFE082" Opacity="0.95" />
+    </DataTemplate>
+    <DataTemplate x:Key="GlyphTplPdf">
+        <materialDesign:PackIcon Kind="FilePdfBox" Width="18" Height="18" Foreground="#FFFFCDD2" Opacity="0.95" />
+    </DataTemplate>
+    <DataTemplate x:Key="GlyphTplXls">
+        <materialDesign:PackIcon Kind="FileExcelOutline" Width="18" Height="18" Foreground="#FFC8E6C9" Opacity="0.95" />
+    </DataTemplate>
+    <DataTemplate x:Key="GlyphTplDoc">
+        <materialDesign:PackIcon Kind="FileWordOutline" Width="18" Height="18" Foreground="#FFE3F2FD" Opacity="0.95" />
+    </DataTemplate>
+    <DataTemplate x:Key="GlyphTplPpt">
+        <materialDesign:PackIcon Kind="FilePowerpointBox" Width="18" Height="18" Foreground="#FFFFE0B2" Opacity="0.95" />
+    </DataTemplate>
+    <DataTemplate x:Key="GlyphTplDb">
+        <materialDesign:PackIcon Kind="DatabaseOutline" Width="18" Height="18" Foreground="#FFD1C4E9" Opacity="0.95" />
+    </DataTemplate>
+    <DataTemplate x:Key="GlyphTplXml">
+        <materialDesign:PackIcon Kind="Xml" Width="18" Height="18" Foreground="#FFFFF9C4" Opacity="0.95" />
+    </DataTemplate>
+    <DataTemplate x:Key="GlyphTplJson">
+        <materialDesign:PackIcon Kind="CodeJson" Width="18" Height="18" Foreground="#FFFFF59D" Opacity="0.95" />
+    </DataTemplate>
+    <DataTemplate x:Key="GlyphTplGeneric">
+        <materialDesign:PackIcon Kind="FileOutline" Width="18" Height="18" Foreground="#FFB0BEC5" Opacity="0.92" />
+    </DataTemplate>
+
+    <selectors:FileListGlyphTemplateSelector x:Key="FileListGlyphTemplateSelector"
+                                           ParentUpTemplate="{StaticResource GlyphTplParentUp}"
+                                           YellowFolderTemplate="{StaticResource GlyphTplYellowFolder}"
+                                           EmeraldArchiveBooksTemplate="{StaticResource GlyphTplEmeraldArchive}"
+                                           TextDocumentTemplate="{StaticResource GlyphTplText}"
+                                           ImageFileTemplate="{StaticResource GlyphTplImage}"
+                                           VideoFileTemplate="{StaticResource GlyphTplVideo}"
+                                           AudioFileTemplate="{StaticResource GlyphTplAudio}"
+                                           CodeSourceTemplate="{StaticResource GlyphTplCode}"
+                                           ExecutableTemplate="{StaticResource GlyphTplExe}"
+                                           PdfTemplate="{StaticResource GlyphTplPdf}"
+                                           OfficeSpreadsheetTemplate="{StaticResource GlyphTplXls}"
+                                           OfficeDocumentTemplate="{StaticResource GlyphTplDoc}"
+                                           OfficePresentationTemplate="{StaticResource GlyphTplPpt}"
+                                           DatabaseTemplate="{StaticResource GlyphTplDb}"
+                                           XmlOrWebTemplate="{StaticResource GlyphTplXml}"
+                                           JsonOrDataTemplate="{StaticResource GlyphTplJson}"
+                                           GenericFileTemplate="{StaticResource GlyphTplGeneric}" />
+</ResourceDictionary>

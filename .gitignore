@@ -1,0 +1,10 @@
+bin/
+obj/
+Release/
+artifacts/
+*.user
+*.suo
+*.vs/
+.DS_Store
+Thumbs.db
+КАК УСТАНОВИТЬ.txt

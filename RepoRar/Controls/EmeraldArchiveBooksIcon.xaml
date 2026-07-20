@@ -1,0 +1,33 @@
+<UserControl x:Class="RepoRar.Controls.EmeraldArchiveBooksIcon"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             Width="20"
+             Height="18"
+             SnapsToDevicePixels="True">
+    <Grid ClipToBounds="True">
+        <materialDesign:PackIcon Kind="BookMultiple"
+                                 Width="18"
+                                 Height="18"
+                                 VerticalAlignment="Bottom"
+                                 HorizontalAlignment="Left"
+                                 Foreground="#FF006400"
+                                 Opacity="0.95" />
+        <materialDesign:PackIcon Kind="BookMultiple"
+                                 Width="15"
+                                 Height="15"
+                                 VerticalAlignment="Top"
+                                 HorizontalAlignment="Right"
+                                 Margin="0,-1,-2,0"
+                                 Foreground="#FF008F3A"
+                                 Opacity="0.88"
+                                 RenderTransformOrigin="0.5,0.5">
+            <materialDesign:PackIcon.RenderTransform>
+                <TransformGroup>
+                    <RotateTransform Angle="-8" />
+                    <TranslateTransform X="-1" Y="1" />
+                </TransformGroup>
+            </materialDesign:PackIcon.RenderTransform>
+        </materialDesign:PackIcon>
+    </Grid>
+</UserControl>
